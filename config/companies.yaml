@@ -1,0 +1,100 @@
+# Company watchlist. Add a line, or run: python scripts/find_ats_slug.py <careers url>
+# Only entries under "companies" are fetched.
+
+companies:
+  # Checked: the board's own name matches
+  - {name: "Airspeed", ats: ashby, slug: "airspeed"}
+  - {name: "Anthropic", ats: greenhouse, slug: "anthropic"}
+  - {name: "B Lab", ats: greenhouse, slug: "blab"}
+  - {name: "Brandwatch", ats: greenhouse, slug: "brandwatch"}
+  - {name: "Capital on Tap", ats: greenhouse, slug: "capitalontap"}
+  - {name: "Capital.com", ats: lever, slug: "capital"}
+  - {name: "Checkout.com", ats: ashby, slug: "checkout.com"}
+  - {name: "Clariness", ats: greenhouse, slug: "clariness"}
+  - {name: "Clipboard", ats: ashby, slug: "clipboard"}
+  - {name: "Coinbase", ats: greenhouse, slug: "coinbase"}
+  - {name: "Conduct", ats: ashby, slug: "conduct"}
+  - {name: "Cytora", ats: ashby, slug: "cytora.com"}
+  - {name: "Deliveroo", ats: ashby, slug: "deliveroo"}
+  - {name: "Dojo", ats: greenhouse, slug: "dojo"}
+  - {name: "ElevenLabs", ats: ashby, slug: "elevenlabs"}
+  - {name: "Eloquent AI", ats: ashby, slug: "eloquentai"}
+  - {name: "Fanvue", ats: ashby, slug: "fanvue.com"}
+  - {name: "Financial Times", ats: greenhouse, slug: "financialtimes33"}
+  - {name: "Flo Health", ats: greenhouse, slug: "flohealth"}
+  - {name: "GoCardless", ats: greenhouse, slug: "gocardless"}
+  - {name: "Graphcore", ats: greenhouse, slug: "graphcore"}
+  - {name: "Isomorphic Labs", ats: greenhouse, slug: "isomorphiclabs"}
+  - {name: "KAYAK", ats: ashby, slug: "KAYAK"}
+  - {name: "Legend", ats: lever, slug: "Legend"}
+  - {name: "Legora", ats: ashby, slug: "legora"}
+  - {name: "Monzo", ats: greenhouse, slug: "monzo"}
+  - {name: "Moss", ats: ashby, slug: "moss"}
+  - {name: "Motorway", ats: ashby, slug: "motorway"}
+  - {name: "Nous", ats: ashby, slug: "nous"}
+  - {name: "Octopus Energy", ats: lever, slug: "octoenergy"}
+  - {name: "Odin", ats: ashby, slug: "odin"}
+  - {name: "Omnea", ats: ashby, slug: "omnea"}
+  - {name: "Pace", ats: ashby, slug: "withpace"}
+  - {name: "Payscale", ats: ashby, slug: "Payscale"}
+  - {name: "Pencil", ats: ashby, slug: "pencil"}
+  - {name: "Pivotal Research", ats: ashby, slug: "pivotal"}
+  - {name: "PolyAI", ats: greenhouse, slug: "polyai"}
+  - {name: "Reddit", ats: greenhouse, slug: "reddit"}
+  - {name: "Spotify", ats: lever, slug: "spotify"}
+  - {name: "tem", ats: ashby, slug: "tem"}
+  - {name: "Thirdfort", ats: lever, slug: "thirdfort", region: eu}
+  - {name: "Tide", ats: greenhouse, slug: "tide"}
+  - {name: "Typeform", ats: greenhouse, slug: "typeform"}
+  - {name: "Zen Educate", ats: lever, slug: "zeneducate"}
+  - {name: "Zopa", ats: lever, slug: "zopa"}
+
+  # Board answers and has UK roles, but the slug was guessed from the name
+  - {name: "Accurx", ats: ashby, slug: "accurx"}
+  - {name: "Allica Bank", ats: ashby, slug: "allica-bank"}
+  - {name: "Attio", ats: ashby, slug: "attio"}
+  - {name: "Beamery", ats: ashby, slug: "beamery"}
+  - {name: "Causaly", ats: ashby, slug: "causaly"}
+  - {name: "ClearBank", ats: ashby, slug: "clearbank"}
+  - {name: "Cohere", ats: ashby, slug: "cohere"}
+  - {name: "Encord", ats: ashby, slug: "encord"}
+  - {name: "Freetrade", ats: ashby, slug: "freetrade"}
+  - {name: "Granola", ats: ashby, slug: "granola"}
+  - {name: "Griffin", ats: ashby, slug: "griffin"}
+  - {name: "Hawk-Eye Innovations", ats: ashby, slug: "hawkeyeinnovations"}
+  - {name: "Hook", ats: ashby, slug: "hook"}
+  - {name: "incident.io", ats: ashby, slug: "incident"}
+  - {name: "Kernel", ats: ashby, slug: "kernel"}
+  - {name: "Kraken", ats: ashby, slug: "krakentech"}
+  - {name: "Lendable", ats: ashby, slug: "lendable"}
+  - {name: "Lovable", ats: ashby, slug: "lovable"}
+  - {name: "Marshmallow", ats: ashby, slug: "marshmallow"}
+  - {name: "Mercor", ats: ashby, slug: "mercor"}
+  - {name: "Metaview", ats: ashby, slug: "metaview"}
+  - {name: "Moneybox", ats: ashby, slug: "moneybox"}
+  - {name: "Multiverse", ats: ashby, slug: "multiverse"}
+  - {name: "Novabook", ats: ashby, slug: "novabook"}
+  - {name: "Numan", ats: lever, slug: "numan", region: eu}
+  - {name: "OpenAI", ats: ashby, slug: "openai"}
+  - {name: "Orbital", ats: ashby, slug: "orbital"}
+  - {name: "Paddle", ats: ashby, slug: "paddle"}
+  - {name: "Peppy", ats: lever, slug: "peppy", region: eu}
+  - {name: "Plentific", ats: ashby, slug: "plentific"}
+  - {name: "Pleo", ats: ashby, slug: "pleo"}
+  - {name: "Qonto", ats: ashby, slug: "qonto"}
+  - {name: "Quantexa", ats: ashby, slug: "quantexa"}
+  - {name: "Sardine", ats: ashby, slug: "sardine"}
+  - {name: "Scarlet", ats: ashby, slug: "scarlet"}
+  - {name: "Signal AI", ats: ashby, slug: "signal-ai"}
+  - {name: "Sona", ats: ashby, slug: "sona"}
+  - {name: "Synthesia", ats: ashby, slug: "synthesia"}
+  - {name: "Thought Machine", ats: ashby, slug: "thought-machine"}
+  - {name: "Too Good To Go", ats: ashby, slug: "toogoodtogo"}
+  - {name: "Trainline", ats: ashby, slug: "trainline"}
+  - {name: "TrueLayer", ats: ashby, slug: "truelayer"}
+  - {name: "Vanta", ats: ashby, slug: "vanta"}
+  - {name: "Wayve", ats: ashby, slug: "wayve"}
+  - {name: "Wordsmith", ats: ashby, slug: "wordsmith"}
+  - {name: "Zego", ats: ashby, slug: "zego"}
+  - {name: "Zilch", ats: ashby, slug: "zilch"}
+  - {name: "Zoe", ats: ashby, slug: "zoe"}

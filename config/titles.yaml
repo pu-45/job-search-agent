@@ -1,0 +1,18 @@
+# Job titles to match. Groups are listed best first.
+# Before matching, titles are lowercased, punctuation is removed, "&" becomes "and",
+# "ops" becomes "operations" and "program" becomes "programme".
+
+include:
+  product_operations: [product operations]
+  ai_delivery: [ai delivery, ai implementation, ai operations, automation, automations]
+  technical_programme: [technical programme manager]
+  programme_delivery: [programme manager, delivery manager, delivery lead, senior project manager]
+  business_operations: [business operations, operations manager, operations lead, chief of staff]
+
+# A title containing any of these is never matched.
+exclude: [warehouse, facilities, construction, restaurant, kitchen, store, depot, fleet]
+
+# Titles containing these words that match nothing above are listed in the report,
+# so you can decide whether to add them to a group.
+review_words: [ai, operations, programme, delivery, project, strategy, transformation,
+               implementation, enablement, product]

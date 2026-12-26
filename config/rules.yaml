@@ -1,0 +1,110 @@
+# Hard rules, applied before any model call. Edit freely.
+# The values here are examples. My real settings are in a private copy.
+# A job is dropped only when a rule is clearly true. Missing data is flagged, never dropped.
+# Terms match whole words, ignoring case. Entries under "patterns" are regular expressions.
+
+recency_days: 7
+
+# Roles that fail ONLY these rules are listed separately as near misses.
+near_miss_rules: [office_days, salary]
+
+salary:
+  floor_gbp: 40000
+
+office_days:
+  drop_at: 4
+
+location:
+  allowed:
+    [london, londres, brighton, hove, lewes, crawley, horsham, worthing, chichester, eastbourne, hastings,
+     haywards heath, burgess hill, guildford, woking, epsom, reigate, redhill, maidstone, canterbury,
+     sevenoaks, tunbridge wells, ashford, reading, slough, maidenhead, bracknell, newbury, windsor,
+     milton keynes, high wycombe, oxford, southampton, portsmouth, winchester, basingstoke,
+     farnborough, croydon, wimbledon, south east england, east sussex, west sussex, surrey, kent,
+     berkshire, hampshire, oxfordshire, buckinghamshire]
+  uk: [united kingdom, uk, great britain, england, gb, gbr, british isles]
+  europe: [europe, emea, european union, eu, worldwide, global, anywhere]
+  outside:
+    # UK places outside London and the South East
+    [manchester, birmingham, leeds, bristol, edinburgh, glasgow, cardiff, belfast, liverpool,
+     sheffield, newcastle, nottingham, leicester, cambridge, coventry, exeter, york, norwich, bath,
+     ipswich, derby, aberdeen, dundee, swansea, bournemouth, plymouth, swindon, cheltenham,
+     gloucester, warrington, chester, stockport, sunderland, hull, preston, scotland, wales,
+     northern ireland,
+     # Countries and regions
+     united states, usa, us, america, canada, mexico, brazil, argentina, colombia, chile, peru,
+     latam, ireland, france, germany, spain, portugal, italy, netherlands, belgium, switzerland,
+     austria, denmark, sweden, norway, finland, iceland, poland, czech, czechia, slovakia, hungary,
+     romania, bulgaria, greece, cyprus, malta, estonia, latvia, lithuania, serbia, croatia, ukraine,
+     turkey, israel, united arab emirates, uae, saudi arabia, qatar, egypt, nigeria, kenya,
+     south africa, ghana, morocco, india, pakistan, bangladesh, china, hong kong, taiwan, japan,
+     korea, singapore, malaysia, indonesia, philippines, thailand, vietnam, australia, new zealand,
+     apac,
+     # Cities
+     new york, nyc, san francisco, bay area, los angeles, seattle, austin, boston, chicago, denver,
+     atlanta, miami, dallas, houston, washington, portland, phoenix, philadelphia, san diego,
+     toronto, vancouver, montreal, sao paulo, buenos aires, bogota, mexico city, dublin, cork,
+     paris, lyon, berlin, munich, hamburg, cologne, frankfurt, madrid, barcelona, lisbon, porto,
+     milan, rome, amsterdam, rotterdam, brussels, zurich, geneva, vienna, copenhagen, stockholm,
+     gothenburg, oslo, helsinki, warsaw, krakow, wroclaw, gdansk, prague, budapest, bucharest,
+     sofia, athens, tallinn, riga, vilnius, belgrade, zagreb, kyiv, istanbul, tel aviv, dubai,
+     abu dhabi, riyadh, doha, cairo, lagos, nairobi, cape town, johannesburg, bangalore,
+     bengaluru, mumbai, delhi, gurgaon, gurugram, hyderabad, pune, chennai, noida, karachi,
+     shanghai, beijing, shenzhen, taipei, tokyo, seoul, kuala lumpur, jakarta, manila, bangkok,
+     sydney, melbourne, brisbane, auckland]
+
+  # Wording that limits a role to somewhere else, even when the location just says "Remote".
+  text_patterns:
+    - 'this (role|position) is (fully )?remote[^.\n]{0,60}\b(in|within|across) (the )?(united states|usa|us\b|canada|india|brazil|poland|germany|france|spain)'
+
+contract:
+  employment_types: [contract, contractor, temporary, temp, fixed term, fixed_term, ftc, freelance]
+  title_patterns:
+    - '\bftc\b|fixed[- ]term|maternity|paternity cover|\btemporary\b|\bfreelance\b'
+    - '\b\d{1,2}[- ]?(month|months|m)\b'
+    - '\((?:[^)]*\b)?contract\b[^)]*\)|[-,|]\s*contract\s*$'
+  text_patterns:
+    - '\b\d{1,2}[- ]month (fixed[- ]term|ftc|contract\b|maternity|paternity)'
+    - 'fixed[- ]term contract'
+    - '(maternity|paternity|parental) (leave )?cover'
+    - '\b(on an?|\d{1,2} ?m(onth)?) ftc\b|\bftc basis\b'
+    - 'this is an? (\w+ ){0,3}(contract|temporary|freelance) (role|position|opportunity)'
+    - '\b(inside|outside) ir35\b'
+
+level:
+  title_terms: [intern, internship, graduate, graduate scheme, entry level, junior, apprentice,
+                apprenticeship]
+  employment_types: [intern, internship, apprentice, apprenticeship, graduate_program]
+
+function:
+  title_terms: [account management, account manager, account executive,
+                account director, sales, sdr, bdr, business development representative, revops,
+                revenue operations, gtm, go to market, crm admin, crm administrator,
+                recruitment consultant]
+  text_patterns:
+    - '\b(carry|own|hit|exceed|achieve|meet|deliver against)(ing|s)? (an? |your |our |the )?((individual|annual|quarterly|monthly) )?(sales |revenue |mrr |arr )?quota\b'
+    - '\b(own|carry|hit|exceed|achieve|meet|deliver against)(ing|s)? (an? |your |our |the )?((individual|annual|quarterly|monthly) )?(sales|revenue|mrr|arr) targets?\b'
+    - '\bquota[- ]carrying\b'
+
+skill:
+  title_terms: [software engineer, software developer, developer, devops, data scientist,
+                data engineer, business intelligence, bi analyst, bi developer,
+                financial modelling, backend engineer, back end engineer, frontend engineer,
+                front end engineer, full stack]
+  # Dropped only when the posting makes one of these a core requirement.
+  core_skills: ['sql', 'business intelligence', 'data engineering', 'financial modell?ing']
+  strong_words: '(strong|advanced|expert|excellent|solid|deep|proficien\w+|fluen\w+)'
+  required_words: '(essential|required|a must|must[- ]have|mandatory)'
+  optional_words: '(nice to have|bonus|desirable|a plus|preferred|advantage|beneficial|not required|or willing)'
+
+company_type:
+  names: [example consulting, example recruitment]
+  exceptions: [example studio]
+  text_patterns:
+    - '\b(utili[sz]ation target|billable (hours|utili[sz]ation|days|work))'
+    - '\bwe are an? (\w+ ){0,3}(consultancy|consulting firm|agency|recruitment (firm|business))\b'
+
+regulated:
+  qualifications: ['SMF ?\d*', 'ACCA', 'CISSP', 'NMC', 'GMC', 'HCPC', 'GPhC', 'clinical registration']
+  required_words: '(must (hold|have|be)|required|essential|you(''ll| will)? (need|hold)|qualified)'
+  optional_words: '(nice to have|bonus|desirable|a plus|preferred|advantage|beneficial|working towards)'

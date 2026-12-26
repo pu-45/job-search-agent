@@ -1,0 +1,26 @@
+[
+  {
+    "id": "abc",
+    "text": "Operations Lead",
+    "categories": {"commitment": "Employee - Permanent", "location": "Remote", "allLocations": ["Remote"]},
+    "country": "GB",
+    "workplaceType": "remote",
+    "createdAt": 1796400000000,
+    "hostedUrl": "https://example.com/jobs/abc",
+    "descriptionPlain": "Example text.",
+    "lists": [{"text": "About you", "content": "<li>Organised</li>"}],
+    "additionalPlain": "",
+    "salaryRange": {"min": 70000, "max": 85000, "currency": "GBP", "interval": "per-year-salary"}
+  },
+  {
+    "id": "def",
+    "text": "Programme Manager",
+    "categories": {"commitment": "Fixed Term", "location": "London", "allLocations": ["London"]},
+    "country": "GB",
+    "workplaceType": "hybrid",
+    "createdAt": 1796400000000,
+    "hostedUrl": "https://example.com/jobs/def",
+    "descriptionPlain": "Example text.",
+    "lists": []
+  }
+]

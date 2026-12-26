@@ -1,0 +1,19 @@
+[
+  {
+    "id": "w1",
+    "organizationName": "Example Co",
+    "name": "Technical Programme Manager",
+    "offices": [{"city": "London", "country": "United Kingdom"}],
+    "remote": "partial",
+    "contractType": "full_time",
+    "salaryMin": 5500,
+    "salaryMax": 6500,
+    "salaryCurrency": "GBP",
+    "salaryPeriod": "monthly",
+    "publishedAt": "2026-12-07T08:00:00Z",
+    "url": "https://example.com/jobs/w1",
+    "summary": "Example summary.",
+    "description": "<p>Example text.</p>",
+    "sectors": ["Tech"]
+  }
+]

@@ -1,0 +1,60 @@
+# Example scoring criteria. Copy to scoring_criteria.yaml and fill in your own.
+# The real file holds personal details (salary targets, gaps, notice period), so it is git ignored.
+
+candidate:
+  name: Your Name
+  current_role: Your current role
+  experience_years: 4
+  location: Your city, UK
+  commutable_to: London (hybrid, max 2 days in office)
+
+salary:
+  target_min: 0
+  target_max: 0
+  hard_skip_below: 0
+
+target_roles:
+  - Product Operations
+  - AI Delivery
+  - Programme Management
+
+target_companies:
+  - AI native startups
+  - Tech forward scaleups (Series A to C)
+
+avoid_company_types:
+  - Consultancies where the role is client billable
+
+hard_skips:
+  - Sales targets or quota
+  - Three or more office days a week
+
+scoring_dimensions:
+  role_fit:
+    weight: 30
+    question: How closely does the role match the target roles?
+  skills_match:
+    weight: 30
+    question: How many of the essential requirements are backed by real evidence?
+  trajectory:
+    weight: 20
+    question: Does the role move towards the long term target?
+  company_fit:
+    weight: 20
+    question: Does the company match the target stage and sectors?
+
+thresholds:
+  apply: 65
+  borderline: 45
+
+proof_points:
+  - Replace with a specific, measurable thing you have done
+
+known_gaps:
+  - Replace with an honest gap
+
+trajectory:
+  long_term_target: Replace with where you want to be
+
+output_format: |
+  Fit score, strengths, gaps, a trajectory check and a one sentence recommendation.
